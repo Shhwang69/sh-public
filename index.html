@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SH Hwang — HR × AI × Entrepreneurship</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #4B1A6B;
+    --purple-mid: #6B2D8B;
+    --purple-light: #9B59B6;
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --cream: #FAF7F2;
+    --dark: #1A1015;
+    --gray: #6B6070;
+    --border: rgba(75,26,107,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250,247,242,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--purple);
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--gray);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--purple); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--purple);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(155,89,182,0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-img {
+    width: 80%;
+    max-width: 420px;
+    object-fit: cover;
+    display: block;
+    position: relative;
+    z-index: 1;
+    filter: brightness(1.05);
+  }
+
+  .hero-right {
+    padding: 120px 5rem 80px 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+  .hero-right::after {
+    content: 'SH';
+    position: absolute;
+    bottom: -40px;
+    right: -20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18rem;
+    font-weight: 300;
+    color: rgba(75,26,107,0.05);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--purple);
+    margin-bottom: 0.3rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--purple-light);
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gray);
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 3rem;
+  }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--purple);
+    text-transform: uppercase;
+  }
+  .hero-philosophy {
+    border-left: 2px solid var(--gold);
+    padding-left: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .hero-philosophy p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--dark);
+  }
+  .hero-philosophy span {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-style: normal;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--purple);
+    color: #fff;
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--purple-mid); transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--purple);
+    color: var(--purple);
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--purple); color: #fff; transform: translateY(-1px); }
+
+  /* SECTIONS */
+  section { padding: 6rem 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-label::after {
+    content: '';
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--purple);
+    line-height: 1.15;
+    margin-bottom: 3rem;
+  }
+
+  /* ROLES */
+  .roles-section { background: var(--dark); }
+  .roles-section .section-title { color: var(--gold-light); }
+  .roles-section .section-label { color: var(--gold); }
+  .roles-section .section-label::after { background: var(--gold); }
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .role-card {
+    background: rgba(255,255,255,0.04);
+    padding: 2.5rem;
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: background 0.3s;
+  }
+  .role-card:hover { background: rgba(255,255,255,0.08); }
+  .role-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+  .role-org {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .role-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+  .role-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.55);
+  }
+  .role-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.2rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: gap 0.2s;
+  }
+  .role-link:hover { gap: 0.7rem; }
+
+  /* CAREER TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--purple), var(--gold), transparent);
+  }
+  .timeline-group { margin-bottom: 3rem; }
+  .timeline-era {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.3rem;
+    top: 0.4rem;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--purple);
+    border: 2px solid var(--cream);
+    outline: 1px solid var(--purple);
+  }
+  .timeline-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gray);
+    padding-top: 0.15rem;
+    line-height: 1.5;
+  }
+  .timeline-content {}
+  .timeline-company {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--purple);
+    margin-bottom: 0.2rem;
+  }
+  .timeline-role-name {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  /* EXPERTISE */
+  .expertise-section { background: #F5F0EB; }
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .expertise-card {
+    background: #fff;
+    padding: 2.5rem;
+    border-top: 3px solid var(--purple);
+    position: relative;
+    overflow: hidden;
+  }
+  .expertise-card::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(75,26,107,0.04);
+  }
+  .expertise-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(75,26,107,0.12);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .expertise-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--purple);
+    margin-bottom: 1rem;
+  }
+  .expertise-body {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: var(--gray);
+  }
+  .expertise-certs {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .cert {
+    font-size: 0.68rem;
+    padding: 0.25rem 0.6rem;
+    background: rgba(75,26,107,0.08);
+    color: var(--purple);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  /* SPEAKING */
+  .speaking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .talk-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .talk-card:hover { border-color: var(--purple); transform: translateY(-2px); }
+  .talk-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .talk-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--purple);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+  .talk-client {
+    font-size: 0.8rem;
+    color: var(--gray);
+  }
+  .talk-tag {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--purple);
+    color: #fff;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* TEU */
+  .teu-section { background: var(--purple); }
+  .teu-section .section-label { color: var(--gold); }
+  .teu-section .section-label::after { background: var(--gold); }
+  .teu-section .section-title { color: #fff; }
+  .teu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .teu-body {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 2rem;
+  }
+  .teu-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .teu-stat { text-align: center; }
+  .teu-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .teu-stat-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .teu-links { display: flex; flex-direction: column; gap: 1rem; }
+  .teu-link-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 1.5rem;
+    text-decoration: none;
+    transition: background 0.2s;
+    display: block;
+  }
+  .teu-link-card:hover { background: rgba(255,255,255,0.12); }
+  .teu-link-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .teu-link-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: #fff;
+    font-weight: 400;
+  }
+
+  /* WRITING */
+  .writing-section { background: #F5F0EB; }
+  .writing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .writing-card {
+    background: #fff;
+    padding: 2rem;
+    text-decoration: none;
+    display: block;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .writing-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .writing-source {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+  .writing-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--dark);
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+  }
+  .writing-desc {
+    font-size: 0.82rem;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  /* CONTACT */
+  .contact-section { background: var(--dark); }
+  .contact-section .section-title { color: #fff; }
+  .contact-section .section-label { color: var(--gold); }
+  .contact-section .section-label::after { background: var(--gold); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 2rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .contact-link-icon { font-size: 1.2rem; }
+  .contact-link-info {}
+  .contact-link-type {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.2rem;
+  }
+  .contact-link-val {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+  }
+  .profile-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .profile-photo {
+    aspect-ratio: 3/4;
+    overflow: hidden;
+  }
+  .profile-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%);
+    transition: filter 0.3s;
+  }
+  .profile-photo img:hover { filter: grayscale(0%); }
+
+  /* FOOTER */
+  footer {
+    background: #0E080F;
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.4);
+  }
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-label, .hero-name, .hero-subtitle, .hero-tags, .hero-philosophy, .hero-cta {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .hero-label { animation-delay: 0.1s; }
+  .hero-name { animation-delay: 0.25s; }
+  .hero-subtitle { animation-delay: 0.4s; }
+  .hero-tags { animation-delay: 0.5s; }
+  .hero-philosophy { animation-delay: 0.6s; }
+  .hero-cta { animation-delay: 0.75s; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { min-height: 50vh; padding-top: 100px; }
+    .hero-right { padding: 3rem 2rem; }
+    .roles-grid, .expertise-grid, .speaking-grid, .teu-grid, .writing-grid, .contact-grid { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .container { padding: 0 1.5rem; }
+    section { padding: 4rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">SH Hwang</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#speaking">Speaking</a></li>
+    <li><a href="#teu">TEU</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-left">
+    <img class="hero-img" src="profile-half.jpeg" alt="SH Hwang" onerror="this.src='profile-full.jpeg'">
+  </div>
+  <div class="hero-right">
+    <div class="hero-label">Professor · CEO · Co-Founder</div>
+    <h1 class="hero-name">Sunghyun<br><em>"SH" Hwang</em></h1>
+    <p class="hero-subtitle">31 Years at the Intersection of<br>Human Potential & Organizational Design</p>
+    <div class="hero-tags">
+      <span class="tag">HR Strategy</span>
+      <span class="tag">AI × Organization</span>
+      <span class="tag">Entrepreneurship</span>
+      <span class="tag">People Analytics</span>
+      <span class="tag">Keynote Speaker</span>
+    </div>
+    <div class="hero-philosophy">
+      <p>"평생 직장 대신 평생 직무.<br>A career is not where you work — it's what you stand for."</p>
+      <span>— Personal Philosophy</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#speaking" class="btn-primary">Speaking Engagements →</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENT ROLES -->
+<section class="roles-section">
+  <div class="container">
+    <div class="section-label">Current Roles</div>
+    <h2 class="section-title">Where I Create Impact Today</h2>
+    <div class="roles-grid">
+      <div class="role-card">
+        <div class="role-icon">🎓</div>
+        <div class="role-org">Gachon University · GCS</div>
+        <div class="role-title">Assistant Professor, Startup College</div>
+        <div class="role-desc">Teaching Entrepreneurship and HR/OD at Korea's leading startup-focused university program. Running GCS 8기 with 26 students.</div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">⚡</div>
+        <div class="role-org">Quantum Insight</div>
+        <div class="role-title">CEO & Management Advisor</div>
+        <div class="role-desc">Advising 80+ startups and top-3 conglomerates on People Strategy. Angel investor in 20+ Korean startups. TIPS program pro bono HR advisor.</div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">🚀</div>
+        <div class="role-org">TIDE Envision University</div>
+        <div class="role-title">Co-Founder & Co-Representative</div>
+        <div class="role-desc">Korea's version of Singularity University. 10-week Moonshot Program empowering innovators to impact 1 billion people within 10 years.</div>
+        <a href="https://www.te.university" target="_blank" class="role-link">Visit TEU →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER TIMELINE -->
+<section id="career">
+  <div class="container">
+    <div class="section-label">Career Journey</div>
+    <h2 class="section-title">31 Years, One Unwavering Craft</h2>
+    <div class="timeline">
+      <div class="timeline-group">
+        <div class="timeline-era">Present — Academia & Advisory</div>
+        <div class="timeline-item">
+          <div class="timeline-period">2024–<br>Present</div>
+          <div class="timeline-content">
+            <div class="timeline-company">Gachon University (GCS)</div>
+            <div class="timeline-role-name">Assistant Professor, Startup College (Full-time)</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2021–<br>Present</div>
+          <div class="timeline-content">
+            <div class="timeline-company">HanCom (한글과컴퓨터)</div>
+            <div class="timeline-role-name">Member of Board of Directors (사외이사)</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2019–<br>Present</div>
+          <div class="timeline-content">
+            <div class="timeline-company">Quantum Insight Inc.</div>
+            <div class="timeline-role-name">CEO & Management Advisor</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2019–<br>Present</div>
+          <div class="timeline-content">
+            <div class="timeline-company">TIDE Envision University (TEU)</div>
+            <div class="timeline-role-name">Co-Founder & Co-Representative</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-group">
+        <div class="timeline-era">Big Tech Era — Google · Kakao</div>
+        <div class="timeline-item">
+          <div class="timeline-period">2016–<br>2019</div>
+          <div class="timeline-content">
+            <div class="timeline-company">Kakao Corp.</div>
+            <div class="timeline-role-name">VP, People & Culture / VP, People Intelligence Lab</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2014–<br>2016</div>
+          <div class="timeline-content">
+            <div class="timeline-company">shopkick, Inc. (Silicon Valley)</div>
+            <div class="timeline-role-name">VP, Human Resources</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2010–<br>2014</div>
+          <div class="timeline-content">
+            <div class="timeline-company">Google Inc. (Mountain View HQ)</div>
+            <div class="timeline-role-name">Tech HR Business Partner — Infrastructure, Social, AI/Knowledge teams</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2007–<br>2010</div>
+          <div class="timeline-content">
+            <div class="timeline-company">Google Korea</div>
+            <div class="timeline-role-name">Head of HR — JAPAC Region</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-group">
+        <div class="timeline-era">Consulting & Early Roots</div>
+        <div class="timeline-item">
+          <div class="timeline-period">2005–<br>2007</div>
+          <div class="timeline-content">
+            <div class="timeline-company">Linkage Korea</div>
+            <div class="timeline-role-name">Co-Founder & Senior Consultant</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2002–<br>2005</div>
+          <div class="timeline-content">
+            <div class="timeline-company">Towers Perrin</div>
+            <div class="timeline-role-name">Senior HR Consultant (Project of the Year 2002, 2003)</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">1999–<br>2002</div>
+          <div class="timeline-content">
+            <div class="timeline-company">Yahoo! Korea</div>
+            <div class="timeline-role-name">Head of HR & G&A</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">1993–<br>1999</div>
+          <div class="timeline-content">
+            <div class="timeline-company">Applied Materials Korea / SK Networks</div>
+            <div class="timeline-role-name">C&B / HR Automation Manager · L&D Specialist</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="expertise-section">
+  <div class="container">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">Three Domains, One Vision</h2>
+    <div class="expertise-grid">
+      <div class="expertise-card">
+        <div class="expertise-num">01</div>
+        <div class="expertise-title">HR Strategy & Organization Design</div>
+        <div class="expertise-body">Full-spectrum HR consulting — Performance Management, Compensation, Competency Frameworks, Leadership Development, and People Analytics. Foundational experience building Google's global Talent Review Process.</div>
+        <div class="expertise-certs">
+          <span class="cert">GPHR</span>
+          <span class="cert">SHRM-SCP</span>
+          <span class="cert">MBTI Certified</span>
+          <span class="cert">Birkman</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-num">02</div>
+        <div class="expertise-title">AI × Organizational Transformation</div>
+        <div class="expertise-body">Researching and writing on AI-native organizations, Human-Agent Pod models, and the redesign of HR functions for the AX era. Book in development: AI-driven Organizational Change.</div>
+        <div class="expertise-certs">
+          <span class="cert">People Analytics</span>
+          <span class="cert">AI/AX Strategy</span>
+          <span class="cert">OD Research</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-num">03</div>
+        <div class="expertise-title">Entrepreneurship & Startup Coaching</div>
+        <div class="expertise-body">Pro bono HR advisor to 50+ startup CEOs via TIPS & D.Camp. Angel investor in 20+ Korean startups. ExO (Exponential Organization) certified trainer, consultant, and ambassador.</div>
+        <div class="expertise-certs">
+          <span class="cert">ExO Trainer</span>
+          <span class="cert">ExO Consultant</span>
+          <span class="cert">Angel Investor</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAKING -->
+<section id="speaking">
+  <div class="container">
+    <div class="section-label">Speaking</div>
+    <h2 class="section-title">Recent Keynotes & Lectures</h2>
+    <div class="speaking-grid">
+      <div class="talk-card">
+        <div class="talk-tag">Keynote</div>
+        <div class="talk-date">March 2026</div>
+        <div class="talk-title">"Start Bold, Own the Future"</div>
+        <div class="talk-client">Samsung Electronics DX Division — CA Workshop (90 min)</div>
+      </div>
+      <div class="talk-card">
+        <div class="talk-tag">Keynote</div>
+        <div class="talk-date">March 2026</div>
+        <div class="talk-title">"HR Management in the AI Era"</div>
+        <div class="talk-client">HR exChange 2026 — Full HR Value Chain × AX Transformation (50 min)</div>
+      </div>
+      <div class="talk-card">
+        <div class="talk-tag">Lecture</div>
+        <div class="talk-date">2025–2026</div>
+        <div class="talk-title">Entrepreneurship & Understanding Human Nature</div>
+        <div class="talk-client">Gachon University, Startup College (GCS 8기, 26 students)</div>
+      </div>
+      <div class="talk-card">
+        <div class="talk-tag">External</div>
+        <div class="talk-date">Ongoing</div>
+        <div class="talk-title">HR × AI Strategy for Corporates & Startups</div>
+        <div class="talk-client">Active keynote speaker across Korea's corporate and startup ecosystem</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEU -->
+<section class="teu-section" id="teu">
+  <div class="container">
+    <div class="section-label">TIDE Envision University</div>
+    <h2 class="section-title">Korea's Singularity University</h2>
+    <div class="teu-grid">
+      <div>
+        <p class="teu-body">TEU is a 10-week Moonshot Program co-founded by SH Hwang in 2019. Modeled after Singularity University, it empowers Korea's next generation of innovators to build ventures that positively impact one billion people within a decade.</p>
+        <p class="teu-body">From AI and biotech to climate and space — students tackle humanity's grand challenges through exponential technology, mentored by Korea's top startup founders and global experts.</p>
+        <div class="teu-stat-grid">
+          <div class="teu-stat">
+            <div class="teu-stat-num">300+</div>
+            <div class="teu-stat-label">Innovators Trained</div>
+          </div>
+          <div class="teu-stat">
+            <div class="teu-stat-num">8+</div>
+            <div class="teu-stat-label">Cohorts</div>
+          </div>
+          <div class="teu-stat">
+            <div class="teu-stat-num">10yr</div>
+            <div class="teu-stat-label">Mission Horizon</div>
+          </div>
+        </div>
+      </div>
+      <div class="teu-links">
+        <a href="https://www.te.university" target="_blank" class="teu-link-card">
+          <div class="teu-link-label">Official Site</div>
+          <div class="teu-link-title">TIDE Envision University → te.university</div>
+        </a>
+        <a href="https://tideinstitute.org/tag/%ED%99%A9%EC%84%B1%ED%98%84/" target="_blank" class="teu-link-card">
+          <div class="teu-link-label">Press Coverage</div>
+          <div class="teu-link-title">"한국판 싱귤래리티 TEU의 사령탑" — TIDE Institute</div>
+        </a>
+        <a href="https://prologue.rememberapp.co.kr/33359" target="_blank" class="teu-link-card">
+          <div class="teu-link-label">Full Profile</div>
+          <div class="teu-link-title">구글·카카오 출신 인사 베테랑 — 리멤버 프롤로그</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section class="writing-section" id="writing">
+  <div class="container">
+    <div class="section-label">Writing & Thought Leadership</div>
+    <h2 class="section-title">Ideas Worth Sharing</h2>
+    <div class="writing-grid">
+      <a href="https://prologue.rememberapp.co.kr/33359" target="_blank" class="writing-card">
+        <div class="writing-source">리멤버 프롤로그</div>
+        <div class="writing-title">구글·카카오 출신 인사 베테랑! 꿈의 기업 HR 이끈 그만의 철학은?</div>
+        <div class="writing-desc">30년 HR 외길을 걸어온 황성현의 커리어 철학과 "평생 직무" 이야기.</div>
+      </a>
+      <div class="writing-card">
+        <div class="writing-source">리멤버 커넥트 · Column Series</div>
+        <div class="writing-title">사람과 AI 사이 — HR이 다시 쓰는 조직의 문법</div>
+        <div class="writing-desc">2026년 연재 컬럼 시리즈. AI 시대의 HR 재설계, 조직 문법의 변화를 8회에 걸쳐 탐구.</div>
+      </div>
+      <div class="writing-card">
+        <div class="writing-source">Book · In Development</div>
+        <div class="writing-title">AI-Driven Organizational Transformation</div>
+        <div class="writing-desc">Human-Agent Pod 모델, 3-layer 평가 체계, AI-native 조직론. 2026년 집필 중.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-body">Open to keynote speaking, HR advisory, startup mentoring, research collaboration, and media inquiries.</p>
+        <div class="contact-links">
+          <a href="mailto:shhwang69@gmail.com" class="contact-link">
+            <span class="contact-link-icon">✉</span>
+            <div class="contact-link-info">
+              <div class="contact-link-type">Email</div>
+              <div class="contact-link-val">shhwang69@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/sh-hwang/" target="_blank" class="contact-link">
+            <span class="contact-link-icon">in</span>
+            <div class="contact-link-info">
+              <div class="contact-link-type">LinkedIn</div>
+              <div class="contact-link-val">linkedin.com/in/sh-hwang</div>
+            </div>
+          </a>
+          <a href="https://prologue.rememberapp.co.kr/33359" target="_blank" class="contact-link">
+            <span class="contact-link-icon">★</span>
+            <div class="contact-link-info">
+              <div class="contact-link-type">리멤버 프롤로그</div>
+              <div class="contact-link-val">Full Career Story</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="profile-photos">
+        <div class="profile-photo">
+          <img src="profile-half.jpeg" alt="SH Hwang">
+        </div>
+        <div class="profile-photo">
+          <img src="profile-gcs.jpeg" alt="SH Hwang at GCS">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">SH Hwang · 황성현</div>
+  <div class="footer-copy">© 2026 Sunghyun Hwang. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
